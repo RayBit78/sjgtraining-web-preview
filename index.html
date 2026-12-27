@@ -85,8 +85,8 @@
         <figure class="clip-figure">
           <div class="clip-frame">
             <video class="clip-video" muted loop playsinline preload="metadata" poster="assets/clip/phase-rhythm-team-poster.jpg" width="720" height="532" aria-label="Phase rhythm team 3D lesson: the stator with L1, L2 and L3 windings and the magnetic field arrows turning">
-              <source src="assets/clip/phase-rhythm-team.webm" type="video/webm" />
               <source src="assets/clip/phase-rhythm-team.mp4" type="video/mp4" />
+              <source src="assets/clip/phase-rhythm-team.webm" type="video/webm" />
             </video>
             <picture class="clip-still">
               <source srcset="assets/clip/phase-rhythm-team-poster.webp" type="image/webp" />
@@ -125,7 +125,7 @@
       <div class="container">
         <p class="label label-teal">ENG-EMT-001 lesson list</p>
         <h2 id="lessons-title">The 27 lessons</h2>
-        <p class="lead">The course runs in teaching order: Module 0, then Unit 1, then Unit 2.</p>
+        <p class="lead">The course runs in teaching order: Module 0, then Part 1, then Part 2.</p>
         <div class="modules">
           <div class="module">
             <h3>Module 0</h3>
@@ -138,7 +138,7 @@
             </ol>
           </div>
           <div class="module">
-            <h3>Unit 1</h3>
+            <h3>Part 1</h3>
             <p class="mod-sub">Low voltage AC circuits, 12 lessons</p>
             <ol>
               <li><span class="lid">AC-01</span><span>The AC waveform: peak, RMS, average, period</span></li>
@@ -156,7 +156,7 @@
             </ol>
           </div>
           <div class="module">
-            <h3>Unit 2</h3>
+            <h3>Part 2</h3>
             <p class="mod-sub">AC rotating machines, 11 lessons</p>
             <ol>
               <li><span class="lid">MCH-01</span><span>Three-phase induction motor: parts and principle</span></li>
@@ -194,7 +194,7 @@
         <div class="qa">
           <details>
             <summary>What is in the Electrical Classroom Demo?</summary>
-            <p>ENG-EMT-001 has 27 lessons: 4 in Module 0, the Electromagnetism Bridge, 12 in Unit 1 on low voltage AC circuits, and 11 in Unit 2 on AC rotating machines. Each lesson has Teach, Calc, 3D and Check parts.</p>
+            <p>ENG-EMT-001 has 27 lessons: 4 in Module 0, the Electromagnetism Bridge, 12 in Part 1 on low voltage AC circuits, and 11 in Part 2 on AC rotating machines. Each lesson has Teach, Calc, 3D and Check parts.</p>
           </details>
           <details>
             <summary>Can it carry our branding?</summary>
@@ -246,10 +246,21 @@
       var v = document.querySelector('.clip-video');
       if (!v) return;
       var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function showStill() {
+        v.style.display = 'none';
+        var s = document.querySelector('.clip-still');
+        if (s) s.style.display = 'block';
+      }
       function apply() {
         if (mq.matches) { v.autoplay = false; v.pause(); }
-        else { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else {
+          // Do not set v.autoplay here: the browser's own autoplay would ignore a blocked play() and hide the poster.
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { /* Autoplay blocked: the poster stays visible until the clip plays. */ });
+        }
       }
+      /* If the clip cannot load or decode, show the still poster instead of a blank box. */
+      v.addEventListener('error', showStill);
       apply();
       if (mq.addEventListener) mq.addEventListener('change', apply);
     })();
