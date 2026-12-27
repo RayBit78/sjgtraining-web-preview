@@ -1,0 +1,239 @@
+/* ENG-EMT-001 · studio/theme.css · load first
+   Colours for Style 1 SJG Lab, Style 2 Light Studio and Style 3 Graphite & Copper (first on opening), then the header, tabs and
+   return pill. Sizes, weights, borders and gaps are the same in every style, so changing style never moves the page.
+   A rule under [data-style] or [data-theme] may only set colours, backgrounds, shadows or which same-size icon shows. */
+:root {
+  --font: "Barlow", "Bahnschrift", "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hdr: 62px; --ttl: 54px; --gap: 8px; --pad: 10px; --r: 9px;
+  /* Drawings from the lessons are dark ink on white paper in every style. */
+  --paper: #f8fafb; --paper-ink: #14232b;
+  /* Names used by the lesson styles, taken from the style in use. */
+  --soft: var(--mute); --sheet: var(--panel2); --bench: var(--bg);
+  --copper: var(--accent-ink); --field: var(--cool); --right: var(--good); --wrong: var(--bad);
+}
+:root, [data-style="3"] {
+  color-scheme: dark;
+  --bg: #06090d; --bg2: #0c1116; --panel: #0e1419; --panel2: #141b21; --well: #0a0f13; --deep: #0a0f13;
+  --page: #06090d; --top: #0c1116; --tabs: linear-gradient(#12181d, #0c1115);
+  --line: #6d4730; --soft-line: #2a333b; --edge: #68757e; --ink: #e9ecee; --mute: #a9b3ba;
+  --mark: #e08d54; --accent: #e08d54; --accent-ink: #f0a672; --cool: #35c9dc;
+  --on: linear-gradient(#9c5e33, #6f3f1f); --on-line: #e0935a; --on-ink: #fff; --focus: #f0a672;
+  --track: #353c42; --good: #6fd98a; --bad: #ff8d7f; --warn: #ffc35c;
+  --stage: radial-gradient(90% 80% at 50% 42%, #1b2127 0, #0d1216 58%, #06090c 100%);
+  --lift: inset 0 1px 0 rgba(255, 255, 255, .035), 0 6px 18px rgba(0, 0, 0, .35);
+}
+[data-style="2"] {
+  color-scheme: light;
+  --bg: #fafafa; --bg2: #fff; --panel: #fff; --panel2: #f4f5f6; --well: #f7f8f9; --deep: #fff;
+  --page: #f3f4f6; --top: #fff; --tabs: none;
+  --line: #dcdfe2; --soft-line: #e4e6e9; --edge: #848d95; --ink: #171a1d; --mute: #555d65;
+  --mark: #1668e3; --accent: #1668e3; --accent-ink: #1457bd; --cool: #00747b;
+  --on: linear-gradient(#252a30, #252a30); --on-line: #252a30; --on-ink: #fff; --focus: #1457bd;
+  --track: #d5d8dc; --good: #1d6b3a; --bad: #b3261e; --warn: #8a5300;
+  --stage: radial-gradient(85% 75% at 50% 40%, #fdfdfd 0, #ececed 62%, #dcddde 100%);
+  --lift: 0 1px 2px rgba(20, 25, 30, .06), 0 4px 14px rgba(20, 25, 30, .05);
+}
+/* SJG Lab uses four solid colours and nothing between them: Deep Teal #004c50, Champagne Gold #d5b676, Pearl White #f5f4f0, Charcoal #1c1c1c.
+   --panel and --panel2 match, so the shared panel gradients come out flat. Only the marking colours --good, --bad and --warn are extra, because they carry meaning. */
+[data-style="1"] {
+  color-scheme: dark;
+  --bg: #004c50; --bg2: #004c50; --panel: #004c50; --panel2: #004c50; --well: #1c1c1c; --deep: #1c1c1c;
+  --page: #004c50; --top: #1c1c1c; --tabs: none;
+  --line: #d5b676; --soft-line: #004c50; --edge: #d5b676; --ink: #f5f4f0; --mute: #f5f4f0;
+  --mark: #d5b676; --accent: #d5b676; --accent-ink: #d5b676; --cool: #f5f4f0;
+  --on: #d5b676; --on-line: #d5b676; --on-ink: #1c1c1c; --focus: #f5f4f0; /* pearl, because gold already marks what is on */
+  --track: #d5b676; --good: #93e2b4; --bad: #ffa79d; --warn: #ffa45c;
+  --paper: #f5f4f0; --paper-ink: #1c1c1c;
+  --stage: radial-gradient(85% 80% at 50% 44%, #004c50, #1c1c1c);
+  --lift: 0 4px 14px rgba(28, 28, 28, .45);
+}
+.sprite { position: absolute; }
+/* Rigs set their backdrop inline. Keep the theme on the stage behind the
+   transparent canvas, leaving materials, lighting and phase colours alone. */
+:root[data-style="1"] :is(.cg-sjg,.sg-sjg,.cl-sjg,.st-sjg,.mx-sjg,.bn-sjg,.cc-sjg,.ph-sjg,.fc-sjg,.ds-sjg,.tm-sjg,.ts-sjg,.dg-sjg) {
+  background: var(--stage) !important;
+}
+:root[data-style="1"] :is(.cg-sjg,.sg-sjg,.cl-sjg,.st-sjg,.mx-sjg,.cc-sjg)::before { background: none; }
+:root[data-style="1"] :is(.cg-pick,.sg-pick) { background: #004c50; color: #f5f4f0; box-shadow: inset 0 0 0 1.5px #d5b676; }
+.ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- header: one row, with the six tabs in the middle ---------- */
+.top { display: flex; align-items: center; gap: 8px; height: var(--hdr); padding: 0 10px; color: var(--ink); background: var(--top); border-bottom: 1px solid var(--line); }
+.top button { font-family: var(--font); }
+.top .tool { flex: none; width: 56px; min-width: 44px; height: 46px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--mute); font-size: 11px; font-weight: 500; line-height: 14px; white-space: nowrap; }
+.top .tool:hover { color: var(--ink); background: var(--panel2); border-color: var(--soft-line); }
+.top .brand { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 9px; margin-right: 4px; font-size: 20px; font-weight: 600; line-height: 1.12; letter-spacing: -.1px; white-space: nowrap; }
+.brand strong { font-weight: 600; }
+.brand strong span { color: var(--accent-ink); }
+[data-style="2"] .brand strong span { color: inherit; }
+/* Three marks, one box, so the name beside them stays put. */
+.brand .ico { width: 38px; height: 44px; stroke-width: 2.6; color: var(--accent); }
+.brand .logo-light { padding: 6px 4px; color: #d8232a; }
+[data-style="1"] .brand :is(.logo-dark, .logo-light), [data-style="2"] .brand :is(.logo-dark, .logo-lab), [data-style="3"] .brand :is(.logo-lab, .logo-light) { display: none; }
+#review-comments { flex: none; height: 44px; white-space: nowrap; }
+
+.parts { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; justify-content: center; }
+.parts button { position: relative; flex: 0 1 auto; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--mute); font-size: 15.5px; font-weight: 550; line-height: 1.2; white-space: nowrap; }
+.parts .ico { width: 20px; height: 20px; }
+.parts button::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 3px; border-radius: 2px 2px 0 0; background: transparent; }
+.parts button:hover:not(:disabled) { color: var(--ink); background: none; }
+.parts [aria-current] { color: var(--accent-ink); }
+.parts [aria-current]::after { background: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-style="2"] .parts [aria-current] { color: var(--ink); }
+[data-style="2"] .parts [aria-current]::after { background: var(--ink); box-shadow: none; }
+.parts button:disabled { color: var(--mute); background: none; opacity: .5; }
+.parts button:focus-visible { outline-offset: -3px; }
+[data-style="1"] .parts .std-icon, :is([data-style="2"], [data-style="3"]) .parts .lab-icon { display: none; }
+
+/* All three styles by name at every width: on one line, on two lines, or on phones as a list that opens under the style in use. */
+.styles { position: relative; z-index: 20; flex: none; }
+.styles-list { display: flex; border: 1px solid var(--soft-line); border-radius: 10px; background: var(--deep); }
+.styles button { min-width: 44px; height: 44px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--mute); text-align: left; }
+.styles [data-style-to] { display: grid; grid-template-columns: auto auto; justify-content: start; align-content: center; align-items: center; gap: 1px 6px; padding: 0 9px; white-space: nowrap; }
+.styles i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #7d8890; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); }
+[data-style-to="1"], [data-style="1"] .styles-now { --a: #004c50; --b: #d5b676; }
+[data-style-to="2"], [data-style="2"] .styles-now { --a: #fff; --b: #1668e3; }
+[data-style-to="3"], [data-style="3"] .styles-now { --a: #23292e; --b: #d98450; }
+.styles small { font-size: 11px; font-weight: 550; line-height: 14px; }
+.styles em { font-style: normal; }
+.styles [data-style-to] span { grid-column: 1 / -1; font-size: 12.5px; font-weight: 550; line-height: 16px; }
+.styles button:hover { color: var(--ink); background: var(--panel2); }
+.styles [aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: var(--panel2); }
+.styles .styles-now { display: none; }
+
+/* ---------- return pill ---------- */
+#bridge { padding: var(--gap) var(--pad) 0; }
+.strip { display: flex; align-items: center; gap: 16px; height: var(--ttl); max-width: 1500px; margin: 0 auto; padding: 0 14px 0 4px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(var(--panel2), var(--panel)); box-shadow: var(--lift); }
+#back-to-board { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 13px; border: 1px solid var(--on-line); border-radius: 22px; background: var(--on); color: var(--on-ink); font-size: 15px; font-weight: 650; white-space: nowrap; }
+#back-to-board .ico { width: 20px; height: 20px; }
+#back-to-board:hover { filter: brightness(1.1); }
+.why { min-width: 0; font-size: 14px; line-height: 18px; color: var(--ink); }
+.why strong { font-weight: 650; color: var(--accent-ink); }
+.why span { margin-left: 8px; color: var(--mute); }
+
+/* ---------- whiteboard inside the lesson ---------- */
+[data-screen="whiteboard"] main { overflow: hidden; scrollbar-gutter: auto; }
+.part[data-panel="whiteboard"] { display: block; max-width: none; height: 100%; padding: 0; }
+.board-error { margin: 16px; }
+/* One weight in every state and style, so choosing a speed or a style cannot change a button's width. */
+#whiteboard :is(.wb-speeds .wb-btn, .wb-main, [data-wb="play"]) { font-weight: 600; }
+
+/* ---------- widths ---------- */
+@media (max-width: 1599px) { .parts button { padding: 0 8px; } }
+/* Full names on two lines, over a bar in the colours of the style. Each width is set, so the names always break the same way. */
+@media (max-width: 1365px) {
+  .styles [data-style-to] { width: 46px; padding: 0; grid-template-columns: 1fr; justify-items: center; justify-content: stretch; gap: 3px; text-align: center; white-space: normal; }
+  .styles [data-style-to="2"] { width: 48px; }
+  .styles [data-style-to="3"] { width: 72px; }
+  .styles [data-style-to] i { order: 1; width: 26px; height: 5px; border-radius: 2px; }
+  .styles [data-style-to] span { font-size: 12px; font-weight: 600; line-height: 14px; }
+  .styles small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 1200px) {
+  .top .brand p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .parts button { font-size: 15px; }
+  .top .tool { width: 50px; }
+}
+/* Between these widths there is room for the mark only, including a plain name put in by the review copy. */
+@media (min-width: 961px) and (max-width: 1200px) { .top .brand { font-size: 0; } }
+@media (max-width: 1040px) {
+  .top { gap: 5px; }
+  .parts button { gap: 5px; padding: 0 5px; font-size: 14px; }
+  .parts .ico { width: 18px; height: 18px; }
+}
+/* One header row with less room: icon over name, so six full names fit beside the course name or the Comments button. */
+@media (min-width: 961px) and (max-width: 1439px) { .parts button { flex-direction: column; gap: 3px; padding: 0 5px; } }
+/* Two rows of 52px: tools, then the six tabs. */
+@media (max-width: 960px) {
+  :root { --hdr: 105px; --pad: 8px; }
+  .top { flex-wrap: wrap; align-content: flex-start; gap: 0 8px; padding: 0 8px; }
+  .top > * { margin-block: 4px; }
+  .top .tool { height: 44px; }
+  .styles { margin-block: 3px; }
+  .top .brand { flex: 1 1 0; height: 44px; margin-right: 0; }
+  .top .brand p { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .brand .ico { width: 30px; height: 36px; }
+  .parts { order: 1; flex: 1 0 100%; height: 52px; margin: 0; background: var(--tabs); border-top: 1px solid var(--soft-line); }
+  .parts button { flex: 1 1 auto; }
+}
+@media (max-width: 600px) {
+  .top { gap: 0 3px; padding: 0 6px; }
+  .parts { margin: 0 -6px; flex-basis: calc(100% + 12px); }
+  .parts button { flex-direction: column; gap: 3px; padding: 0 3px; font-size: 12.5px; line-height: 15px; } /* icon over name */
+  .top .tool { width: 44px; }
+  .top .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .top .brand { gap: 6px; font-size: 15px; line-height: 1.1; white-space: normal; }
+  .brand .ico { width: 26px; height: 32px; }
+  .brand .logo-light { padding: 4px 3px; }
+  #review-comments { flex: 1 1 0; min-width: 0; padding: 0 2px; font-size: 14px; }
+  .strip { gap: 10px; padding-right: 12px; }
+  #back-to-board { padding: 0 14px 0 10px; gap: 6px; font-size: 14px; }
+  .why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 16px; }
+  .why span { display: none; }
+}
+@media (max-width: 420px) { .brand .ico { display: none; } }
+/* Reset all is also in Settings. The narrowest phones keep it there, so every header button stays 44px. */
+@media (max-width: 374px) {
+  .top [data-act="reset-all"] { display: none; }
+}
+/* Phones: one button with the style in use, a fixed width so a longer name moves nothing. It opens the three names. */
+@media (max-width: 600px), (max-height: 480px) and (max-width: 800px) {
+  .styles .styles-now { display: flex; align-items: center; gap: 6px; width: 116px; padding: 0 7px; border-color: var(--edge); background: var(--deep); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 14px; }
+  .styles-now span { flex: 1; min-width: 0; }
+  .styles-now i { flex: none; }
+  .styles-now::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 1px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .styles-now[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
+  .styles-list { display: none; position: absolute; top: calc(100% + 6px); right: 0; width: 216px; flex-direction: column; gap: 4px; padding: 6px; border-color: var(--edge); background: var(--panel); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
+  .styles-now[aria-expanded="true"] + .styles-list { display: flex; }
+  .styles .styles-list button { width: 100%; height: 48px; padding: 0 12px; grid-template-columns: 18px minmax(0, 1fr); justify-items: start; gap: 12px; color: var(--ink); text-align: left; white-space: nowrap; }
+  .styles .styles-list i { order: 0; width: 18px; height: 18px; border-radius: 4px; }
+  .styles .styles-list span { grid-column: 2; font-size: 15px; line-height: 20px; }
+}
+/* A phone on its side: one row, so the board keeps its height. */
+@media (max-height: 480px) and (min-width: 601px) and (max-width: 960px) {
+  :root { --hdr: 53px; }
+  .top { flex-wrap: nowrap; gap: 4px; padding: 0 6px; }
+  .top .brand { display: none; }
+  .top .tool { width: 44px; }
+  .top .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .parts { order: 0; flex: 1 1 auto; border-top: 0; background: none; }
+  .parts button { flex-direction: column; gap: 2px; padding: 0 2px; font-size: 11.5px; line-height: 14px; }
+  #review-comments { padding: 0 5px; font-size: 13px; }
+}
+/* Six full names across 320px, and in the one row of a small phone on its side. The two long names always break onto two
+   lines, every name sits in a box of the same height so the icons line up, and every tab stays at least 44px wide. */
+@media (max-width: 400px), (max-height: 480px) and (min-width: 601px) and (max-width: 800px) {
+  .parts { display: grid; grid-template-columns: minmax(max-content, 1.5fr) repeat(2, minmax(52px, 56px)) repeat(3, minmax(44px, 1fr)); }
+  .parts button { gap: 1px; padding: 0 1px 2px; font-size: 12px; line-height: 13px; white-space: normal; }
+  .parts button span { display: grid; align-content: center; min-height: 26px; }
+  .parts .ico { width: 17px; height: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top button, .part button, dialog button { transition: color .15s, border-color .15s, background-color .15s; }
+}
+
+/* ---------- SJG Lab: what the names above cannot reach ---------- */
+[data-style="1"] .parts [aria-current]::after { box-shadow: none; }
+[data-style="1"] .styles i { border-color: #d5b676; }
+[data-style="1"] [data-style-to="2"] { --a: #f5f4f0; --b: #1c1c1c; }
+[data-style="1"] [data-style-to="3"] { --a: #1c1c1c; --b: #d5b676; }
+[data-style="1"] .styles-list { border-color: #d5b676; }
+[data-style="1"] #back-to-board:hover { filter: none; background: #f5f4f0; }
+[data-style="1"] button:is(.main, [aria-pressed="true"]):not(.mv-pin, .styles *, .wb *):hover { border-color: #f5f4f0; }
+[data-style="1"] dialog::backdrop { background: rgba(28, 28, 28, .7); }
+[data-style="1"] option { background: #1c1c1c; color: #f5f4f0; }
+/* The browser draws these in its own greys, so SJG Lab draws them. Same boxes and the same 16px slider thumb. */
+[data-style="1"] input:is([type="radio"], [type="checkbox"]) { appearance: none; border: 2px solid #f5f4f0; border-radius: 50%; background: #1c1c1c; color: inherit; }
+[data-style="1"] input[type="checkbox"] { border-radius: 4px; }
+[data-style="1"] input:is([type="radio"], [type="checkbox"]):checked { border-color: #d5b676; background: #d5b676; }
+[data-style="1"] input[type="radio"]:checked { box-shadow: inset 0 0 0 3px #1c1c1c; }
+[data-style="1"] input[type="checkbox"]:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.500l3.300 3.300L13 5' fill='none' stroke='%231c1c1c' stroke-width='2.600'/%3E%3C/svg%3E") #d5b676; }
+[data-style="1"] input[type="range"] { appearance: none; background: none; color: inherit; }
+[data-style="1"] input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #f5f4f0; }
+[data-style="1"] input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #f5f4f0; }
+[data-style="1"] input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: #d5b676; box-shadow: 0 0 0 2px #1c1c1c; }
+[data-style="1"] input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #d5b676; box-shadow: 0 0 0 2px #1c1c1c; }
+
+@media (forced-colors: active) {
+  [aria-pressed="true"], [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

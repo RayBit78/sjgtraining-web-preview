@@ -1,0 +1,91 @@
+/* ENG-EMT-001 · studio/practice.css · load after bridge.css
+   The section switch above the board, and the answer controls for the Questions pages. Colours come from the style in use.
+   Room for the marking is kept from the start, so checking an answer never moves the board or the buttons. */
+
+/* ---------- Theory, Worked calc, Questions ---------- */
+#wb-tools { flex: none; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#wb-sections { flex: none; max-width: 265px; }
+.wbs-tabs { display: flex; border: 1px solid var(--soft-line); border-radius: 9px; }
+#wb-sections .wbs-btn { height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--mute); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
+#wb-sections .wbs-btn:hover:not(:disabled) { border-color: var(--accent); }
+#wb-sections .wbs-btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); }
+[data-style="1"] .wbs-tabs { border-color: #d5b676; }
+[data-style="1"] #wb-sections .wbs-btn[aria-pressed="true"] { background: #1c1c1c; }
+[data-style="1"] #wb-sections .wbs-btn:hover:not(:disabled) { border-color: #f5f4f0; }
+[data-style="1"] #whiteboard :is(.wbs-pick, .wb-jump) { background: #1c1c1c; }
+#whiteboard :is(.wbs-pick, .wb-jump) { min-width: 0; height: 44px; padding: 0 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel2); color: var(--ink); font: 600 16px/1.2 var(--font); }
+#whiteboard .wbs-pick { display: none; width: 144px; }
+#whiteboard .wb-jump { flex: 0 1 210px; }
+
+/* ---------- a page that is not theory ---------- */
+#whiteboard:not([data-section="theory"]) .wbx-bar { display: none; }
+#whiteboard:not([data-section="theory"]) .wb-label { width: auto; white-space: nowrap; }
+.wbp-strip { flex: none; display: flex; justify-content: center; gap: 8px; } /* as tall as the sketch controls it stands in for */
+.wbp-strip button { flex: 0 1 220px; height: 44px; padding: 0 8px; }
+
+/* ---------- tapping the ink ---------- */
+.wb-hits { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.wb-hits .wbp-hit { pointer-events: all; cursor: pointer; fill: transparent; stroke: transparent; stroke-width: 4; }
+.wb-hits .wbp-hit:hover { stroke: #8a949e; }
+.wb-hits .wbp-hit.on { fill: rgba(28, 103, 196, .1); stroke: #1c67c4; }
+.wb-hits .wbp-hit.right { fill: rgba(31, 132, 73, .12); stroke: #1f8449; }
+.wb-hits .wbp-hit.wrong { fill: rgba(210, 69, 47, .1); stroke: #d2452f; stroke-dasharray: 14 8; }
+.wb-hits text { font-family: var(--font); font-weight: 600; fill: #1b1d22; pointer-events: none; }
+/* The same marks on graphite. */
+[data-style="3"] .wb-hits .wbp-hit.on { fill: rgba(103, 167, 254, .16); stroke: #67a7fe; }
+[data-style="3"] .wb-hits .wbp-hit.right { fill: rgba(98, 191, 128, .16); stroke: #62bf80; }
+[data-style="3"] .wb-hits .wbp-hit.wrong { fill: rgba(255, 134, 112, .14); stroke: #ff8670; }
+[data-style="3"] .wb-hits text { fill: #f2eee6; }
+
+/* ---------- answer controls ---------- */
+.wbp { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); }
+.wbp > * { flex: none; }
+.wbp fieldset { display: block; }
+.wbp legend { font-size: 16px; line-height: 1.35; }
+.wbp .options label { padding: 6px 10px; line-height: 1.3; }
+.wbp .number { max-width: none; }
+.wbp-letter { flex: none; min-width: 1em; font-weight: 700; color: var(--accent-ink); }
+.wbp-mark { height: 136px; overflow: hidden auto; padding: 8px 10px; border: 1px solid var(--soft-line); border-left-width: 4px; border-radius: 7px; background: var(--well); color: var(--mute); line-height: 1.4; }
+.wbp-mark[data-result] { border-color: currentColor; font-weight: 600; }
+.wbp-mark[data-result="right"] { color: var(--right); }
+.wbp-mark[data-result="wrong"] { color: var(--wrong); }
+.wbp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.wbp-foot button[hidden] { display: block !important; visibility: hidden; } /* keeps its place until an answer has been marked */
+
+/* Wide: the board on the left, the answers beside it. The column is a fixed size and scrolls inside itself. */
+#whiteboard.wb[data-section="check"][data-room="side"] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) clamp(290px, 27%, 360px); }
+[data-section="check"][data-room="side"] > #wb-tools { grid-area: 1 / 1 / 2 / 3; }
+#whiteboard[data-section="check"][data-room="side"] > .wb-frame { grid-area: 2 / 1; }
+#whiteboard[data-section="check"][data-room="side"] > .wb-bar { grid-area: 3 / 1 / 4 / 3; }
+[data-section="check"][data-room="side"] > .wbp { grid-area: 2 / 2; min-height: 0; overflow: hidden auto; }
+[data-section="check"][data-room="side"] .wbp-mark { flex: 1 0 136px; }
+
+/* Narrow: the page scrolls. The board has a set height that no question or marking can change, and the answers follow it. */
+@media (min-height: 481px), (max-width: 600px) {
+  #whiteboard.wb[data-section="check"][data-room="stack"] { overflow: hidden auto; }
+  #whiteboard[data-section="check"][data-room="stack"] > .wb-frame { flex: none; height: min(100% - 180px, 134vw + 16px); min-height: 280px; }
+}
+
+@media (max-width: 639px) {
+  .wbs-tabs { display: none; }
+  #whiteboard .wbs-pick { display: block; }
+  #wb-sections { max-width: 150px; }
+}
+/* A phone on its side: sections above the drawing controls, so the board keeps its height. */
+@media (max-height: 480px) and (min-width: 601px) {
+  .wbs-tabs { display: none; }
+  #whiteboard .wbs-pick { display: block; }
+  #wb-sections { max-width: 150px; }
+  #whiteboard.wb { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 274px; }
+  #whiteboard .wb-jump { flex: none; width: 210px; max-width: 100%; } /* the page list sits in a column here */
+  #whiteboard > #wb-tools { grid-area: 1 / 2; flex-wrap: wrap; }
+  #whiteboard > .wb-frame { grid-area: 1 / 1 / 3 / 2; }
+  #whiteboard > :is(.wbx-bar, .wbp-strip) { grid-area: 3 / 1; }
+  #whiteboard > .wb-bar { grid-area: 2 / 2 / 4 / 3; }
+  #whiteboard.wb[data-section="check"] { overflow: hidden auto; grid-template: auto calc(100% - 84px) auto / minmax(0, 1fr) 274px; }
+  #whiteboard[data-section="check"] > .wb-bar { grid-area: 2 / 2; }
+  #whiteboard[data-section="check"] > .wbp { grid-area: 3 / 1 / 4 / 3; }
+}
+@media (forced-colors: active) {
+  #wb-sections .wbs-btn[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

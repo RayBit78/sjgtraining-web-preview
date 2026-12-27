@@ -1,0 +1,18 @@
+/* SJG Training preview: shows only the 3D Machine of a classroom lesson inside the carousel card. */
+html, body { overflow: hidden !important; background: #F5F4F0 !important; }
+body > div > header.top,
+nav.parts,
+main .part > .title,
+main .part > p.standard,
+main .mv-switch,
+.mh-side, .mv-side,
+.calculator, #calculator { display: none !important; }
+main, main .part, main .mv-wrap, main section.visual, main .mh, main .mh-main { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+main { position: fixed !important; inset: 0 !important; overflow: hidden !important; }
+main .part { width: 100% !important; max-width: none !important; }
+main section.visual { display: block !important; }
+main section.visual > .panel { display: none !important; }
+main figure.picture { margin: 0 !important; padding: 0 !important; border: 0 !important; width: 100% !important; max-width: none !important; }
+main figure.picture > .buttons, main figure.picture > figcaption { display: none !important; }
+main .stage { width: 100% !important; height: 100vh !important; min-height: 0 !important; aspect-ratio: auto !important; border-radius: 0 !important; }
+main .mh-stage, main .mh-canvas { width: 100% !important; }

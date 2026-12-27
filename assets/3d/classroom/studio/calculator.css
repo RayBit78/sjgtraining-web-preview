@@ -1,0 +1,237 @@
+/* ENG-EMT-001 · studio/calculator.css · the student calculator · load last
+   Colours are names from studio/theme.css, so all three styles share one layout.
+   calculator.js sets data-calculator on <html>: side puts the dock beside the lesson, sheet puts it under the lesson.
+   Neither covers the lesson for good: the page keeps that much room free, or scrolls past it. */
+:root { --sc-w: 360px; --sc-h: min(56dvh, 500px); }
+@media (max-width: 1099px) { :root { --sc-w: 304px; } } /* only a phone on its side. Six keys of 44px, their gaps and a scroll bar */
+
+/* ---------- the top bar button ---------- */
+.top #student-calculator-open { width: 60px; }
+.top #student-calculator-open[aria-expanded="true"] { color: var(--ink); background: var(--panel2); border-color: var(--accent); }
+
+/* ---------- the dock ---------- */
+#student-calculator[open] { display: flex; flex-direction: column; }
+#student-calculator {
+  position: fixed; z-index: 15; inset: var(--hdr) 0 0 auto; width: var(--sc-w); height: auto; max-width: none; max-height: none; margin: 0; padding: 0;
+  overflow: hidden; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--panel); box-shadow: -8px 0 24px rgba(0, 0, 0, .22);
+}
+#student-calculator > * { flex: none; }
+#student-calculator :is(button, input, select) { font-family: var(--font); }
+#student-calculator button { min-width: 44px; min-height: 44px; padding: 0 8px; border-width: 1px; }
+#student-calculator button:focus-visible { outline-offset: -1px; }
+#student-calculator p { overflow-wrap: anywhere; }
+
+.sc-top { display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 4px 0 10px; border-bottom: 1px solid var(--line); background: var(--top); }
+.sc-top h2 { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; line-height: 1.1; }
+.sc-top h2 .ico { color: var(--accent); }
+.sc-top b { color: var(--accent-ink); font-weight: 700; letter-spacing: .3px; }
+#student-calculator .sc-icon { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-color: transparent; background: none; }
+#student-calculator .sc-icon:hover { border-color: var(--edge); }
+[data-calculator="side"] [data-sc-act="fold"] { display: none !important; }
+[data-calculator-fold] [data-sc-act="fold"] .ico { transform: rotate(180deg); }
+
+/* two or more buttons read as one control */
+.sc-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--edge); border-radius: 9px; background: var(--deep); }
+#student-calculator .sc-seg button { height: 44px; border-color: transparent; border-radius: 8px; background: none; color: var(--ink); font-size: 13.5px; font-weight: 650; }
+#student-calculator :is(.sc-seg, .sc-tabs) button:hover { border-color: var(--accent); }
+#student-calculator .sc-seg button[aria-pressed="true"] { border-color: var(--on-line); background: var(--on); color: var(--on-ink); }
+#student-calculator .sc-modes button { padding: 0 9px; }
+.sc-exam { padding: 6px 12px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--well); color: var(--ink); font-size: 12.5px; line-height: 1.35; }
+
+/* the display */
+.sc-screen { display: block; margin: 6px 8px 0; padding: 4px 10px 3px; border: 1px solid var(--edge); border-radius: 8px; background: var(--well); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .14); font-variant-numeric: tabular-nums; }
+.sc-line { display: flex; justify-content: space-between; gap: 10px; min-height: 16px; color: var(--mute); font-size: 12px; line-height: 16px; }
+.sc-past { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-lamps { flex: none; color: var(--accent-ink); font-weight: 650; white-space: pre; }
+#sc-expression { display: block; width: 100%; height: 44px; padding: 0 2px; border: 0; border-radius: 4px; outline-offset: 0; background: none; color: var(--ink); font-size: 18px; caret-color: var(--accent); }
+#sc-expression::placeholder { color: var(--mute); opacity: 1; font-size: 15px; }
+#sc-expression::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); color: var(--ink); }
+#sc-output { display: block; min-height: 30px; text-align: right; font-size: 23px; font-weight: 650; line-height: 30px; overflow-wrap: anywhere; }
+#sc-other { min-height: 17px; text-align: right; color: var(--mute); font-size: 13px; line-height: 17px; }
+/* The other form and a message share one line, so the keys keep their place. An empty message has no height. */
+#sc-other:has(+ #sc-message:not(:empty)) { display: none; }
+#sc-message { color: var(--mute); font-size: 13px; line-height: 17px; }
+#student-calculator .sc-bad { color: var(--bad); font-weight: 600; }
+
+.sc-tabs { display: grid; gap: 0; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); margin: 4px 8px 0; border-bottom: 1px solid var(--line); }
+#student-calculator .sc-tabs button { position: relative; height: 44px; padding: 0 3px; border-color: transparent; border-radius: 6px 6px 0 0; background: none; color: var(--mute); font-size: 13px; }
+#student-calculator .sc-tabs button[aria-pressed="true"] { color: var(--accent-ink); }
+.sc-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 4px -1px; height: 3px; border-radius: 2px 2px 0 0; background: var(--accent); }
+#student-calculator > .sc-body { flex: 1 1 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--track) transparent; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); }
+
+/* ---------- keys ---------- */
+.sc-pad, .sc-functions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; }
+.sc-switches { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 6px; }
+.sc-grid { display: grid; gap: 4px; }
+.sc-six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sc-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sc-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#student-calculator .sc-grid .sc-key { height: 44px; padding: 0; border-color: var(--edge); border-radius: 7px; background: var(--panel2); font-size: 15px; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#student-calculator .sc-grid .sc-num { background: var(--deep); font-size: 20px; }
+#student-calculator .sc-grid .sc-op { color: var(--accent-ink); font-size: 22px; }
+#student-calculator .sc-grid .sc-phasor { border-color: var(--cool); color: var(--cool); font-size: 18px; }
+#student-calculator .sc-grid .sc-prefix { color: var(--accent-ink); }
+#student-calculator .sc-grid .sc-clear { border-color: var(--bad); color: var(--bad); }
+#student-calculator .sc-grid .sc-equals { border-color: var(--on-line); background: var(--on); color: var(--on-ink); font-size: 22px; }
+#student-calculator .sc-grid .sc-key:hover { border-color: var(--accent); }
+#student-calculator .sc-grid .sc-key:active { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* ---------- history and guides ---------- */
+.sc-empty { padding: 16px 4px; color: var(--mute); }
+.sc-tape { display: grid; gap: 8px; list-style: none; }
+.sc-tape li { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--well); font-variant-numeric: tabular-nums; }
+.sc-was { color: var(--mute); font-size: 13.5px; line-height: 1.35; }
+.sc-got { font-size: 17px; font-weight: 650; line-height: 1.3; text-align: right; }
+.sc-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+#student-calculator .sc-body > button, #student-calculator .sc-row button { height: 44px; font-size: 14px; }
+.sc-body h3 { margin: 0; color: var(--accent-ink); }
+.sc-pick, .sc-field label { font-size: 14px; font-weight: 600; line-height: 1.3; }
+#student-calculator :is(.sc-field input, .sc-body select) { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--well); color: var(--ink); font-size: 16px; text-overflow: ellipsis; }
+#student-calculator .sc-field [aria-invalid="true"] { border-color: var(--bad); }
+.sc-form, .sc-fields, .sc-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.sc-field { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 2px 8px; }
+.sc-field:has(select) { grid-template-columns: minmax(0, 1fr); }
+.sc-field .sc-bad { grid-column: 1 / -1; font-size: 13px; line-height: 1.3; }
+.sc-field .sc-bad:empty, .sc-trouble:empty, .sc-results:empty { display: none; }
+.sc-formula { padding: 8px 10px; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--well); color: var(--accent-ink); font-size: 16px; font-weight: 650; line-height: 1.5; white-space: pre-line; }
+.sc-note, .sc-standard { color: var(--mute); font-size: 13px; line-height: 1.4; }
+.sc-trouble { font-size: 14px; line-height: 1.35; }
+.sc-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--well); font-variant-numeric: tabular-nums; }
+.sc-result p { display: grid; font-size: 13px; line-height: 1.3; }
+.sc-result strong { font-size: 18px; font-weight: 650; }
+#student-calculator .sc-result button { height: 44px; font-size: 13px; }
+
+/* ---------- beside the lesson ----------
+   The lesson gives up the width, under a header that still reaches both edges. */
+:root[data-calculator="side"] #app { padding-right: var(--sc-w); }
+:root[data-calculator="side"] #app > header { margin-right: calc(var(--sc-w) * -1); }
+/* The screen sizes in the other files no longer describe the lesson, so these follow its own width. */
+:root[data-calculator="side"] #main { container: display-board sc-lesson / inline-size; }
+@container sc-lesson (max-width: 1240px) {
+  #main .visual.lab, #main .mv { grid-template-columns: minmax(0, 1fr) 400px; }
+  #main .visual.lab .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .visual.lab .readout > div:nth-child(odd):last-child { grid-column: 1 / -1; }
+  #main .mh { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+@container sc-lesson (max-width: 920px) {
+  #main :is(.visual, .visual.lab, .calc, .mv, .mh) { grid-template-columns: minmax(0, 1fr); }
+  #main .mv { grid-template-rows: none; }
+  #main :is(.mv-side, .mv-note) { grid-area: auto; }
+  #main #wb-tools > .mv-door { display: none; }
+}
+@container sc-lesson (max-width: 480px) {
+  #main .title { flex-direction: column; align-items: flex-start; justify-content: center; }
+  #main .title h1 { padding: 0; border: 0; font-size: 1.125rem; }
+  #main .visual { padding: 8px; }
+  #main .panel .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .choices button { padding: 6px 4px; font-size: .9375rem; }
+}
+/* The board's controls take two rows, as they do in Split-Screen. Narrower columns use the sizes already in display.css. */
+@container display-board (max-width: 1060px) {
+  :root[data-calculator="side"]:not([data-split-axis="stack"]) #whiteboard .wb-bar { grid-template-columns: auto auto; justify-content: space-between; gap: 2px 8px; padding: 3px 6px 5px; }
+  :root[data-calculator="side"]:not([data-split-axis="stack"]) #whiteboard .wb-where { grid-area: 1 / 1 / 2 / -1; justify-content: space-between; }
+  :root[data-calculator="side"]:not([data-split-axis="stack"]) #whiteboard .wb-steps { grid-area: 2 / 1; }
+  :root[data-calculator="side"]:not([data-split-axis="stack"]) #whiteboard .wb-speeds { grid-area: 2 / 2; }
+  :root[data-calculator="side"]:not([data-split-axis="stack"]) #whiteboard .wb-jumps { grid-area: 3 / 1 / 4 / -1; }
+}
+/* Top and bottom: the controls beside the drawing use their tablet width. */
+@media (min-width: 1100px) and (min-height: 481px) {
+  :root[data-calculator="side"] { --split-tools: 400px; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard .wbs-tabs { display: none; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard .wbs-pick { display: block; }
+  [data-calculator="side"][data-split-axis="stack"] #wb-sections { max-width: 150px; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard .wbx-ico { display: none; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-bar .wb-speeds .wb-btn { padding: 0 6px; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-bar .wb-steps .wb-btn { width: 48px; min-width: 48px; padding: 0; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-steps .wb-ico { display: block; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-steps [data-wb="play"].wb-is-playing .wb-ico-play,
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-steps [data-wb="play"]:not(.wb-is-playing) .wb-ico-pause { display: none; }
+  [data-calculator="side"][data-split-axis="stack"] #whiteboard:not([data-section="check"]) .wb-steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* A phone on its side: the board keeps a readable height and its controls go under it, so this column scrolls. */
+@media (max-height: 480px) and (min-width: 601px) {
+  :root[data-calculator="side"] #whiteboard.wb { display: flex; overflow: hidden auto; }
+  :root[data-calculator="side"] #whiteboard > .wb-frame:not([hidden]) { flex: none; height: calc(100% - 60px); min-height: 220px; }
+  :root[data-calculator="side"] #whiteboard .wb-bar { align-self: stretch; align-content: normal; }
+  :root[data-calculator="side"] #whiteboard .wb-where { flex-direction: row; }
+}
+
+/* ---------- under the lesson ----------
+   The lesson keeps its own size, so nothing is drawn again. The page scrolls it clear of the sheet, under a header that stays. */
+:root[data-calculator="sheet"] #student-calculator { inset: auto 0 0; width: 100%; height: var(--sc-h); border-left: 0; border-top: 2px solid var(--accent); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .3); }
+:root[data-calculator="sheet"] #app { position: relative; overflow: hidden auto; padding-bottom: var(--sc-h); scrollbar-width: thin; }
+:root[data-calculator="sheet"][data-split-axis] #app { overflow: auto; }
+:root[data-calculator="sheet"]:is(:not([data-split-axis]), [data-screen]:not([data-screen="whiteboard"])) #app { grid-template-rows: auto auto minmax(calc(100dvh - var(--hdr)), 1fr); }
+:root[data-calculator="sheet"] #app > header { position: sticky; top: 0; z-index: 20; }
+[data-calculator="sheet"] .sc-top { height: 48px; }
+[data-calculator="sheet"] .sc-exam { padding-block: 3px; font-size: 12px; line-height: 1.25; }
+/* Folded: the bar and the display stay, and the lesson has the rest. */
+:root[data-calculator-fold] { --sc-h: 206px; }
+[data-calculator-fold] #student-calculator > :is(.sc-tabs, .sc-body, .sc-exam) { display: none; }
+@media (max-width: 1099px) and (min-height: 481px) {
+  .sc-screen { margin-top: 5px; padding-block: 3px 2px; }
+  .sc-tabs { margin-top: 0; }
+}
+/* A tablet has room for the numbers and the functions side by side. */
+@media (min-width: 640px) and (max-width: 1099px) and (min-height: 481px) {
+  .sc-pad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+  .sc-switches { grid-column: 1 / -1; }
+  .sc-numbers { order: 1; }
+  .sc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+}
+/* Short screens: a smaller display leaves more keys in reach. */
+@media (max-width: 1099px) and (max-height: 700px) {
+  :root { --sc-h: 58dvh; }
+  :root[data-calculator-fold] { --sc-h: 168px; }
+  :root[data-calculator="sheet"]:not([data-split-axis="side"]) #app > header { position: static; } /* it scrolls away, so more of the lesson shows */
+  .sc-screen { position: relative; margin-top: 5px; padding-block: 3px 2px; }
+  .sc-tabs { margin-top: 0; }
+  .sc-past, #sc-other:empty { display: none; }
+  .sc-line { position: absolute; right: 10px; }
+  #sc-expression { height: 44px; padding-top: 10px; }
+  #sc-output { font-size: 20px; line-height: 24px; min-height: 24px; }
+}
+@media (max-width: 374px) {
+  .sc-top { padding-left: 6px; gap: 2px; }
+  .sc-top h2 .ico { display: none; }
+  .sc-top h2 { font-size: 14px; }
+  #student-calculator .sc-modes button { padding: 0 7px; font-size: 13px; }
+  #student-calculator .sc-tabs button { font-size: 12.5px; padding: 0 2px; }
+  .sc-field { grid-template-columns: minmax(0, 1fr) 118px; }
+}
+/* Very short screens, beside or under the lesson: everything below the calculator bar scrolls together, so every page and key can be reached. */
+@media (max-height: 480px) {
+  :root { --sc-h: 64dvh; }
+  #student-calculator { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+  #student-calculator > .sc-body { flex: none; overflow: visible; }
+  .sc-top { position: sticky; top: 0; z-index: 1; }
+}
+/* The dock beside a phone on its side is 304px wide. */
+@media (max-height: 480px) and (min-width: 601px) and (max-width: 1099px) {
+  .sc-top h2 .ico { display: none; }
+  .sc-screen { position: sticky; top: 52px; z-index: 1; box-shadow: 0 0 0 5px var(--panel); } /* the answer stays in view over the keys */
+  .sc-tabs { margin-inline: 4px; }
+  #student-calculator .sc-tabs button { font-size: 12px; padding: 0 1px; }
+  #student-calculator > .sc-body { padding-inline: 4px; }
+  .sc-field { grid-template-columns: minmax(0, 1fr) 108px; }
+}
+
+/* ---------- the top bar with one more button ----------
+   Reset all is also in Settings, so it gives way first. Every button stays 44px. */
+@media (min-width: 1440px) and (max-width: 1559px) { .parts button { flex-direction: column; gap: 3px; padding: 0 5px; } }
+@media (min-width: 1440px) and (max-width: 1719px) { .top:has(#review-comments) .parts button { flex-direction: column; gap: 3px; padding: 0 5px; } }
+@media (min-width: 961px) and (max-width: 1080px) { .top:has(#review-comments) [data-act="reset-all"] { display: none; } }
+@media (min-width: 601px) and (max-width: 780px) and (min-height: 481px) {
+  .top .brand { font-size: 16px; line-height: 1.1; white-space: normal; }
+  .top:has(#review-comments) .brand .ico { display: none; }
+}
+@media (max-width: 600px), (max-height: 480px) and (min-width: 601px) and (max-width: 960px) { .top #student-calculator-open { width: 44px; } }
+@media (max-width: 420px), (max-height: 480px) and (min-width: 601px) and (max-width: 860px) { .top [data-act="reset-all"] { display: none; } }
+@media (max-width: 374px), (max-height: 480px) and (min-width: 601px) and (max-width: 680px) {
+  .styles .styles-now { width: 96px; gap: 4px; padding: 0 5px; font-size: 11.5px; }
+  .top .brand { font-size: 13px; }
+  #review-comments { font-size: 12px; }
+}
+@media (forced-colors: active) {
+  #student-calculator .sc-key { border-color: ButtonText; }
+}

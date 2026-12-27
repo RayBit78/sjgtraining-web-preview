@@ -1,0 +1,63 @@
+/* SJG Training preview: 3D model flick-through carousel */
+.m3d { padding-top: 0; }
+.m3d-carousel { margin-top: var(--s-md); }
+.m3d-track {
+  list-style: none; margin: 0; padding: 4px 0 12px;
+  display: flex; gap: 16px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 0;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.m3d-track:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.m3d-card {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.m3d-media { position: relative; aspect-ratio: 4 / 3; background: var(--ivory); }
+.m3d-media picture, .m3d-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.m3d-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--ivory); touch-action: none; }
+.m3d-info { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.m3d-name { font-family: var(--serif); font-size: 24px; line-height: 1.15; margin: 0; color: var(--teal); }
+.m3d-lesson { margin: 0; font-size: 15px; color: var(--muted); }
+.m3d-lesson .lid { font-weight: 700; color: var(--charcoal); margin-right: 4px; }
+.m3d-spin, .m3d-close {
+  margin-top: auto; align-self: flex-start;
+  min-height: 44px; padding: 8px 18px;
+  border-radius: var(--r-sm); border: 2px solid var(--teal);
+  background: var(--teal); color: var(--ivory);
+  font: 700 16px var(--sans); cursor: pointer;
+}
+.m3d-spin:hover, .m3d-close:hover { background: var(--teal-dark); }
+.m3d-close { background: #fff; color: var(--teal); }
+.m3d-close:hover { background: var(--ivory); color: var(--teal-dark); }
+.m3d-spin:focus-visible, .m3d-close:focus-visible, .m3d-prev:focus-visible, .m3d-next:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.m3d-still-note { margin: auto 0 0; font-size: 15px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+.m3d-status { margin: 0; font-size: 14px; color: var(--muted); }
+.m3d-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; }
+.m3d-prev, .m3d-next {
+  min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill);
+  border: 2px solid var(--teal); background: #fff; color: var(--teal);
+  font: 700 16px var(--sans); cursor: pointer;
+}
+.m3d-prev[disabled], .m3d-next[disabled] { opacity: 0.4; cursor: default; }
+.m3d-count { margin: 0; min-width: 72px; text-align: center; font-weight: 700; color: var(--charcoal); }
+.m3d-card.is-live .m3d-track { }
+@media (min-width: 701px) {
+  .m3d-card { flex-basis: 60%; }
+}
+@media (min-width: 1000px) {
+  .m3d-card { flex-basis: calc((100% - 32px) / 2.25); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m3d-track { scroll-behavior: smooth; }
+}

@@ -1,0 +1,50 @@
+/* ENG-EMT-001 · shell/lab.css · extra layout for lessons built by shell/lab.js.
+   Load after shell.css. Every rule sits under a lab class, so LESSON-EM-01 to 03 are not affected. */
+.stage.lab-stage { height: 420px; }
+.lab-stage.lab-tap { cursor: pointer; }
+/* The drawn views are ink on paper in every style, so their labels stay readable on the dark styles. */
+.lab-stage > canvas, .lab-stage > .still { background: var(--paper, #f8fafb); color: var(--paper-ink, #14232b); }
+.lab-stage > .still .lab-words p { color: var(--paper-ink, #14232b); }
+
+/* Studio rig: it fills the picture, and the drawn view waits underneath. The style changes colours only, never a size. */
+.lab-rig { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.lab-stage.lab-live { background: var(--stage, #f8fafb); }
+.lab-stage.lab-live > canvas, .lab-stage.lab-live > .still { display: none; }
+/* Sideways turns the motor. Up and down still scrolls the page, even though the camera controls ask for every touch. */
+.lab-rig canvas { touch-action: pan-y !important; }
+.lab-view .lab-options { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+.lab-view button { min-height: 44px; }
+.lab-lead { color: var(--ink); font-weight: 600; }
+.lab-words { height: 100%; overflow-y: auto; display: grid; gap: 10px; align-content: center; padding: 16px; }
+
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 4px 16px; align-items: end; }
+.lab-pick { display: grid; gap: 4px; min-width: 0; }
+.lab-pick > span, .lab-pick > label { font-weight: 600; }
+.lab-pick select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--soft); border-radius: 6px; }
+.lab-pick.wide { grid-column: 1 / -1; }
+.lab-options, .lab-actions { display: grid; gap: 6px; }
+.lab-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fit, 80px)), 1fr)); }
+.lab-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
+.lab-options button { padding: 4px 6px; font-size: .9375rem; }
+.lab-actions button { padding: 6px 8px; }
+.lab .slider label { line-height: 1.3; }
+
+/* More than one answer box in a question */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.fields input[aria-invalid="true"] { border-color: var(--wrong); border-width: 2.5px; }
+
+/* Side by side layout: a wide choice puts its name beside its buttons, so the panel stays short. */
+@media (min-width: 961px) {
+  .lab .picture > .buttons { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .lab .picture > .buttons button { padding: 4px; font-size: .9375rem; }
+  .panel .lab-pick.wide { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); gap: 8px; align-items: center; line-height: 1.25; }
+}
+@media (min-width: 961px) and (max-height: 700px) {
+  .stage.lab-stage { height: 370px; }
+}
+@media (max-width: 960px) {
+  .stage.lab-stage { height: min(420px, 60vh); min-height: 320px; }
+}
+@media (max-width: 600px) {
+  .stage.lab-stage { height: clamp(320px, 100dvh - 220px - env(safe-area-inset-bottom), 380px); }
+}

@@ -1,0 +1,119 @@
+/* ENG-EMT-001 · MCH-07 Studio v1 · bridge.css
+   Frame, marker tray and the sketch controls under the board. Load last.
+   The frame is teal and gold in SJG Lab, aluminium in Light Studio, gunmetal and copper in Graphite & Copper. Its size never changes. */
+
+/* ---------- slim aluminium rails ---------- */
+#whiteboard .wb-frame {
+  --rail: 6px;
+  padding: var(--rail) var(--rail) 0; border-radius: 6px;
+  background:
+    linear-gradient(#fbfcfd, #cdd3d8 34%, #a9b1b8 74%, #7f8890) top / 100% var(--rail) no-repeat,
+    linear-gradient(90deg, #f7f9fa, #c6cdd2 40%, #8b949c) left / var(--rail) 100% no-repeat,
+    linear-gradient(90deg, #8b949c, #dfe3e7 45%, #a3abb2) right / var(--rail) 100% no-repeat,
+    #b9c0c6;
+  box-shadow: 0 0 0 1px rgba(70, 80, 89, .55), 0 8px 22px rgba(0, 0, 0, .24);
+}
+#whiteboard .wb-surface { border: 0; border-radius: 1px; box-shadow: 0 0 0 1px #6f7880; }
+#whiteboard .wb-surface::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 2px 4px rgba(30, 40, 50, .16), inset 1px 0 2px rgba(30, 40, 50, .08), inset -1px 0 2px rgba(30, 40, 50, .08); }
+
+/* ---------- tray: back wall, shelf, front lip. Everything sits below the board, so it never covers ink ---------- */
+#whiteboard .wb-tray {
+  height: 17px; margin: 1px calc(var(--rail) * -1) 0; padding: 0 5% 4px; align-items: flex-end; gap: 14px; border-radius: 0 0 6px 6px;
+  background: linear-gradient(#7c858d, #a5adb4 24%, #cfd5da 70%, #fafbfc 73%, #d3d9dd 84%, #8f989f);
+  box-shadow: none;
+}
+#whiteboard .wb-tray i { flex: none; margin: 0; height: 8px; box-shadow: 0 1.5px 1.5px rgba(20, 28, 36, .42); }
+/* White barrel with a printed band, then the coloured cap. */
+#whiteboard .wb-pen {
+  width: 64px; border: 0; border-radius: 2px 4px 4px 2px;
+  background:
+    linear-gradient(rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .3)),
+    linear-gradient(90deg, var(--ink-cap) 0 5%, #f1f3f4 5% 26%, var(--ink-cap) 26% 34%, #f1f3f4 34% 66%, #59626a 66% 67.5%, var(--ink-cap) 67.5%);
+}
+#whiteboard .wb-pen:nth-child(2) { --ink-cap: #1c67c4; }
+#whiteboard .wb-pen:nth-child(3) { --ink-cap: #d2452f; }
+#whiteboard .wb-pen:nth-child(4) { --ink-cap: #1f8449; }
+#whiteboard .wb-tray .wb-eraser { width: 58px; height: 11px; margin: 0; border-radius: 3px 3px 1px 1px; background: linear-gradient(#66727c, #3b464f 56%, #23292e 60%, #aab1b7 63%, #e4e7e9); }
+
+/* SJG Lab: a teal rail between two gold lines, and a teal tray with a gold lip. */
+[data-style="1"] #whiteboard .wb-frame { background: #004c50; box-shadow: 0 0 0 1px #d5b676, 0 8px 22px rgba(28, 28, 28, .5); }
+[data-style="1"] #whiteboard .wb-surface { box-shadow: 0 0 0 1px #d5b676; }
+[data-style="1"] #whiteboard .wb-surface::after { box-shadow: inset 0 2px 4px rgba(28, 28, 28, .16); }
+[data-style="1"] #whiteboard .wb-tray { background: linear-gradient(#1c1c1c 0 14%, #004c50 14% 73%, #d5b676 73% 86%, #004c50 86%); }
+[data-style="1"] #whiteboard .wb-tray i { box-shadow: 0 1.5px 1.5px rgba(28, 28, 28, .5); }
+[data-style="1"] #whiteboard .wb-pen { background: linear-gradient(90deg, var(--ink-cap) 0 5%, #f5f4f0 5% 26%, var(--ink-cap) 26% 34%, #f5f4f0 34% 66%, #1c1c1c 66% 67.5%, var(--ink-cap) 67.5%); }
+[data-style="1"] #whiteboard .wb-tray .wb-eraser { background: linear-gradient(#1c1c1c 58%, #f5f4f0 58%); }
+/* Graphite & Copper: gunmetal with a fine copper line round the writing. */
+[data-style="3"] #whiteboard .wb-frame {
+  background:
+    linear-gradient(#59626b, #3a4249 34%, #2b3238 74%, #1a1f24) top / 100% var(--rail) no-repeat,
+    linear-gradient(90deg, #525b63, #363e45 40%, #1f252a) left / var(--rail) 100% no-repeat,
+    linear-gradient(90deg, #1f252a, #3d464d 45%, #2a3137) right / var(--rail) 100% no-repeat,
+    #2f363c;
+  box-shadow: 0 0 0 1px #6d4730, 0 8px 22px rgba(0, 0, 0, .4);
+}
+[data-style="3"] #whiteboard .wb-surface { box-shadow: 0 0 0 1px #b06a3c; }
+[data-style="3"] #whiteboard .wb-surface::after { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .4), inset 1px 0 2px rgba(0, 0, 0, .25), inset -1px 0 2px rgba(0, 0, 0, .25); }
+[data-style="3"] #whiteboard .wb-tray { background: linear-gradient(#14181c, #2b3238 24%, #454e56 70%, #d98450 73%, #a35f36 82%, #23292e 86%); }
+
+/* ---------- sketch controls ---------- */
+.wbx-bar { flex: none; display: grid; grid-template-columns: minmax(0, 148px) minmax(0, 168px) minmax(0, 132px) minmax(0, 142px); justify-content: center; gap: 8px; }
+.wbx-btn { position: relative; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; border: 1px solid var(--soft-line); border-radius: 9px; background: var(--panel2); color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.wbx-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wbx-ico-play path { fill: currentColor; }
+.wbx-ico-pause { stroke-width: 3.4; }
+.wbx-animate, .wbx-machine { font-size: 16px; font-weight: 650; }
+.wbx-animate { background: var(--on); border-color: var(--on-line); color: var(--on-ink); }
+.wbx-machine { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--panel2)); }
+.wbx-machine .wbx-ico { color: var(--accent-ink); }
+.wbx-btn:hover:not(:disabled) { border-color: var(--accent-ink); }
+.wbx-btn:active:not(:disabled) { filter: brightness(.93); }
+.wbx-btn:disabled { color: var(--mute); background: none; opacity: .62; }
+[data-theme="light"] .wbx-btn:not(.wbx-animate, :disabled) { background: #fff; }
+[data-theme="light"] .wbx-animate { background: #1668e3; border-color: #1457bd; }
+[data-style="1"] .wbx-btn:not(.wbx-animate, :disabled) { background: #1c1c1c; border-color: #d5b676; }
+[data-style="1"] .wbx-btn:hover:not(:disabled) { border-color: #f5f4f0; }
+[data-style="1"] .wbx-btn:active:not(:disabled) { filter: none; background: #f5f4f0; color: #1c1c1c; }
+[data-style="1"] .wbx-btn:active .wbx-ico { color: inherit; }
+
+@media (max-width: 960px) { .wbx-bar { gap: 6px; } }
+@media (max-width: 600px) {
+  #whiteboard .wb-frame { --rail: 4px; border-radius: 5px; }
+  #whiteboard .wb-tray { height: 12px; padding: 0 5% 3px; gap: 9px; }
+  #whiteboard .wb-tray i { height: 6px; }
+  #whiteboard .wb-pen { width: 42px; }
+  #whiteboard .wb-tray .wb-eraser { width: 40px; height: 8px; }
+  .wbx-bar { grid-template-columns: 1.06fr 1.2fr 1fr 1.08fr; gap: 4px; padding: 0 1px; }
+  .wbx-btn { gap: 4px; padding: 0 1px; border-radius: 8px; font-size: 12.5px; }
+  .wbx-animate, .wbx-machine { font-size: 13px; }
+  .wbx-ico { width: 16px; height: 16px; }
+  .wbx-rewind .wbx-ico, .wbx-still .wbx-ico { display: none; }
+}
+@media (max-width: 374px) {
+  .wbx-btn { font-size: 12px; }
+  .wbx-animate, .wbx-machine { font-size: 12.5px; }
+  .wbx-ico { display: none; }
+}
+/* A phone on its side: the board and its sketch controls on the left, the drawing controls on the right. */
+@media (max-height: 480px) and (min-width: 601px) {
+  #whiteboard.wb { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 274px; }
+  #whiteboard .wb-frame { grid-area: 1 / 1; }
+  .wbx-bar { grid-area: 2 / 1; grid-template-columns: 1.06fr 1.2fr 1fr 1.08fr; }
+  #whiteboard .wb-bar { grid-area: 1 / 2 / 3 / 3; }
+  #whiteboard .wb-tray { height: 12px; padding-bottom: 3px; }
+  #whiteboard .wb-tray i { height: 6px; }
+  #whiteboard .wb-tray .wb-eraser { height: 8px; }
+  .wbx-btn { font-size: 13px; }
+  .wbx-animate, .wbx-machine { font-size: 14px; }
+}
+@media (max-height: 480px) and (min-width: 601px) and (max-width: 800px) {
+  .wbx-bar { gap: 4px; }
+  .wbx-btn { padding: 0 2px; font-size: 12.5px; }
+  .wbx-animate, .wbx-machine { font-size: 13px; }
+  .wbx-ico { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .wbx-btn { transition: border-color .15s, background-color .15s; } }
+@media (forced-colors: active) {
+  #whiteboard .wb-frame, #whiteboard .wb-tray { forced-color-adjust: none; }
+  .wbx-btn:disabled { opacity: 1; }
+}
